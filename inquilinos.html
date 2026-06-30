@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Propietario - Inquilinos</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-home"></i>
+                <span>RoomyRent</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="dashboard.html">
+                    <i class="fas fa-chart-pie"></i> Dashboard
+                </a>
+                <a href="inmuebles.html">
+                    <i class="fas fa-building"></i> Inmuebles
+                </a>
+                <a href="inquilinos.html" class="active">
+                    <i class="fas fa-users"></i> Inquilinos
+                </a>
+                <a href="pagos.html">
+                    <i class="fas fa-coins"></i> Pagos
+                </a>
+                <a href="incidencias.html">
+                    <i class="fas fa-exclamation-triangle"></i> Incidencias
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <button onclick="logout()" class="btn-logout">
+                    <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-header">
+                <button class="menu-toggle" onclick="toggleSidebar()">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="header-info">
+                    <h1>Inquilinos</h1>
+                    <span class="welcome-text">Gestiona tus inquilinos</span>
+                </div>
+                <div class="header-actions">
+                    <button class="btn-primary-sm" onclick="abrirModalNuevoInquilino()">
+                        <i class="fas fa-user-plus"></i> Nuevo Inquilino
+                    </button>
+                </div>
+            </header>
+
+            <!-- Buscador -->
+            <div class="filter-bar">
+                <div class="filter-group">
+                    <input type="text" id="searchInquilino" placeholder="Buscar por nombre, email o teléfono...">
+                </div>
+                <button class="btn-filter" onclick="buscarInquilinos()">
+                    <i class="fas fa-search"></i> Buscar
+                </button>
+            </div>
+
+            <!-- Lista de Inquilinos -->
+            <div class="inquilinos-grid" id="inquilinosList">
+                <!-- Cargado dinámicamente -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal Nuevo Inquilino -->
+    <div class="modal-overlay" id="modalInquilino">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>👤 Nuevo Inquilino</h3>
+                <button class="modal-close" onclick="cerrarModal('modalInquilino')">&times;</button>
+            </div>
+            <form id="formInquilino">
+                <div class="form-group">
+                    <label>Nombre completo</label>
+                    <input type="text" id="inqNombre" placeholder="Nombre Apellido" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Edad</label>
+                        <input type="number" id="inqEdad" placeholder="30" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Sexo</label>
+                        <select id="inqSexo" required>
+                            <option value="Femenino">Femenino</option>
+                            <option value="Masculino">Masculino</option>
+                            <option value="Otro">Otro</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="inqEmail" placeholder="inquilino@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Teléfono</label>
+                    <input type="tel" id="inqTelefono" placeholder="+34 600 000 000" required>
+                </div>
+                <div class="form-group">
+                    <label>Inmueble asignado</label>
+                    <select id="inqInmueble" required>
+                        <option value="">Seleccionar inmueble</option>
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-outline" onclick="cerrarModal('modalInquilino')">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Guardar Inquilino</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="../js/supabase.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/propietario.js"></script>
+</body>
+</html>

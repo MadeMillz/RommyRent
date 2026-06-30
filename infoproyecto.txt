@@ -1,0 +1,45 @@
+login
+LOGIN - Crear perfil propietario : nombre apellido, edad, sexo, requiere un mail, contraseña, teléfono
+
+Acceder como inquilino --> lo gestiona el propietario, se encargará de dar de alta del inquilino : nombre apellido, teléfono, mail, edad, sexo
+
+
+sistema de gestión de alquileres
+Propietario 
+
+-Resumen General
+	- KPI relacionados a pagos, inmuebles, incidencias, contratos a punto de vencer
+- Movimientos [Pagos] - 
+	- Pagos pendientes: inquilino, mes,año, dirección, tipo gasto, recordar pago , estado: notificado o sin notificar
+	- Pagados : listado con información de pago : inquilino, mes,año, dirección, tipo gasto, ver factura pagada
+- Inmuebles: 
+	- inmuebles (tipo piso/ hab), botón añadir nuevo --> tipo vivienda, dirección, ¿tiene habitaciones o piso completo?
+	- listado de inmuebles, % de ocupación, desglose de ver habitaciones ocupadas y libres , si es libre -> asignar inquilino (detalle añadir)
+- Gastos: calculador y repartición de gastos  
+	- Adjuntar factura (img), dirección inmueble, tipo gastos( agua, luz, internet), mes, Factura €, reasignación automática según ocupantes de la vivienda elegido
+- Incidencias
+	- Categoria resueltos : agrupados por categoría, critica, media y baja, incluyen detalle de img, titulo, descripción, fecha incidencia, tiempo en resolverse, información de resolución, fecha resolución 
+	- Pendientes: agrupados por categoría, critica, media y baja,  incluyen detalle de img, titulo, descripción, fecha incidencia, tiempo sin resolver (hasta fecha de acceso), botón de resolver
+
+
+Inquilino
+
+-Resumen General
+	- KPI relacionado a inquilino con sus pagos pdtes total, nro incidencias sin resolver, 
+	- ver contrato: fecha inicio, fecha fin, tiempo restante, dirección, nro piso o nro habitación
+	- Ver contacto propietario : tlf, mail
+	- listado de información de pagos pendientes : dirección, tipo vivienda (piso/habitación), provincia, mes, año, botón adjuntar captura de pago
+- Movimientos
+	- Historico de pagos: dirección, piso o nro habitación, provincia, tipo gasto (vivienda, tipo gastos), ver transferencia adjunta 
+
+- Incidencias
+	- añadir nueva incidencia
+	- listado de categoría de incidencias resueltas : critico, medio, bajo , incluyen detalle de img, titulo, descripción, fecha incidencia, tiempo en resolverse, información de resolución, fecha resolución 
+
+	- Listado de categoría de incidencias abiertas: critico, medio, bajo, incluyen detalle de img, titulo, descripción, fecha incidencia, botón notificar
+
+
+
+
+
+

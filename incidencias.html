@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inquilino - Incidencias</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-home"></i>
+                <span>RoomyRent</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="dashboard.html">
+                    <i class="fas fa-chart-pie"></i> Dashboard
+                </a>
+                <a href="pagos.html">
+                    <i class="fas fa-coins"></i> Pagos
+                </a>
+                <a href="incidencias.html" class="active">
+                    <i class="fas fa-exclamation-triangle"></i> Incidencias
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <button onclick="logout()" class="btn-logout">
+                    <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-header">
+                <button class="menu-toggle" onclick="toggleSidebar()">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="header-info">
+                    <h1>Incidencias</h1>
+                    <span class="welcome-text">Gestiona tus incidencias</span>
+                </div>
+                <div class="header-actions">
+                    <button class="btn-primary-sm" onclick="abrirModalNuevaIncidencia()">
+                        <i class="fas fa-plus"></i> Nueva
+                    </button>
+                </div>
+            </header>
+
+            <!-- Tabs -->
+            <div class="tab-bar">
+                <button class="tab-btn active" data-tab="abiertas">Abiertas</button>
+                <button class="tab-btn" data-tab="resueltas">Resueltas</button>
+            </div>
+
+            <!-- Incidencias Abiertas -->
+            <div class="tab-content active" id="tab-abiertas">
+                <div class="incidencias-list" id="incidenciasAbiertasList">
+                    <!-- Cargado dinámicamente -->
+                </div>
+            </div>
+
+            <!-- Incidencias Resueltas -->
+            <div class="tab-content" id="tab-resueltas">
+                <div class="incidencias-list" id="incidenciasResueltasList">
+                    <!-- Cargado dinámicamente -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal Nueva Incidencia -->
+    <div class="modal-overlay" id="modalNuevaIncidencia">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>⚠️ Nueva Incidencia</h3>
+                <button class="modal-close" onclick="cerrarModal('modalNuevaIncidencia')">&times;</button>
+            </div>
+            <form id="formNuevaIncidencia">
+                <div class="form-group">
+                    <label>Título</label>
+                    <input type="text" id="incTitulo" placeholder="Ej: Fuga de agua" required>
+                </div>
+                <div class="form-group">
+                    <label>Categoría</label>
+                    <select id="incCategoria" required>
+                        <option value="critica">Crítica</option>
+                        <option value="media">Media</option>
+                        <option value="baja">Baja</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Descripción</label>
+                    <textarea id="incDescripcion" placeholder="Describe el problema..." required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Adjuntar imagen</label>
+                    <input type="file" id="incImagen" accept="image/*">
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-outline" onclick="cerrarModal('modalNuevaIncidencia')">Cancelar</button>
+                    <button type="submit" class="btn btn-danger">Reportar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="../js/supabase.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/incidencias.js"></script>
+</body>
+</html>

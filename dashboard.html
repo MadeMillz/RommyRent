@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Propietario - Dashboard</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-home"></i>
+                <span>RoomyRent</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="active">
+                    <i class="fas fa-chart-pie"></i> Dashboard
+                </a>
+                <a href="inmuebles.html">
+                    <i class="fas fa-building"></i> Inmuebles
+                </a>
+                <a href="inquilinos.html">
+                    <i class="fas fa-users"></i> Inquilinos
+                </a>
+                <a href="pagos.html">
+                    <i class="fas fa-coins"></i> Pagos
+                </a>
+                <a href="incidencias.html">
+                    <i class="fas fa-exclamation-triangle"></i> Incidencias
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <button onclick="logout()" class="btn-logout">
+                    <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-header">
+                <button class="menu-toggle" onclick="toggleSidebar()">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="header-info">
+                    <h1>Dashboard</h1>
+                    <span class="welcome-text">Bienvenido, <span id="userName">Usuario</span></span>
+                </div>
+                <div class="header-actions">
+                    <button class="btn-notification">
+                        <i class="fas fa-bell"></i>
+                        <span class="badge-dot" id="notifDot"></span>
+                    </button>
+                    <div class="user-avatar">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                </div>
+            </header>
+
+            <!-- KPIs -->
+            <section class="kpi-section">
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <div class="kpi-icon blue">
+                            <i class="fas fa-coins"></i>
+                        </div>
+                        <div class="kpi-info">
+                            <span class="kpi-label">Ingresos Totales</span>
+                            <span class="kpi-value" id="kpiIngresos">0 €</span>
+                        </div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-icon green">
+                            <i class="fas fa-building"></i>
+                        </div>
+                        <div class="kpi-info">
+                            <span class="kpi-label">Inmuebles</span>
+                            <span class="kpi-value" id="kpiInmuebles">0</span>
+                        </div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-icon orange">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="kpi-info">
+                            <span class="kpi-label">Pagos Pendientes</span>
+                            <span class="kpi-value" id="kpiPagosPendientes">0</span>
+                        </div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-icon red">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="kpi-info">
+                            <span class="kpi-label">Incidencias Abiertas</span>
+                            <span class="kpi-value" id="kpiIncidencias">0</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Contratos por vencer -->
+            <section class="dashboard-section">
+                <div class="section-header">
+                    <h2>📄 Contratos por Vencer</h2>
+                    <a href="#" class="view-all">Ver todos</a>
+                </div>
+                <div class="contract-list" id="contratosVencer">
+                    <!-- Cargado dinámicamente -->
+                </div>
+            </section>
+
+            <!-- Actividad Reciente -->
+            <section class="dashboard-section">
+                <div class="section-header">
+                    <h2>📊 Actividad Reciente</h2>
+                </div>
+                <div class="activity-list" id="actividadReciente">
+                    <!-- Cargado dinámicamente -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="../js/supabase.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/propietario.js"></script>
+</body>
+</html>

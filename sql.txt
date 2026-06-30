@@ -1,0 +1,331 @@
+-- =====================================================
+-- BORRAR TODO ANTERIOR
+-- =====================================================
+
+drop table if exists incidencias cascade;
+drop table if exists pagos cascade;
+drop table if exists contratos cascade;
+drop table if exists inmuebles cascade;
+drop table if exists perfiles cascade;
+
+
+-- =====================================================
+-- PERFIL USUARIO
+-- Relacionado con Supabase Auth
+-- =====================================================
+
+create table perfiles (
+
+    id uuid primary key references auth.users(id) on delete cascade,
+
+    nombre text not null,
+
+    apellidos text,
+
+    email text,
+
+    telefono text,
+
+    direccion text,
+
+    edad integer,
+
+    sexo text,
+
+
+    -- diferencia propietario / inquilino
+    rol text not null
+    check (
+        rol in (
+            'propietario',
+            'inquilino'
+        )
+    ),
+
+
+    created_at timestamp default now()
+
+);
+
+
+
+-- =====================================================
+-- INMUEBLES
+-- =====================================================
+
+create table inmuebles (
+
+    id uuid primary key default gen_random_uuid(),
+
+
+    propietario_id uuid
+    references perfiles(id)
+    on delete cascade,
+
+
+    imagen text,
+
+    direccion text not null,
+
+    provincia text,
+
+
+    tipo text
+    check (
+        tipo in (
+            'piso',
+            'habitacion'
+        )
+    ),
+
+
+    numero_habitacion text,
+
+
+    created_at timestamp default now()
+
+);
+
+
+
+-- =====================================================
+-- CONTRATOS
+-- =====================================================
+
+create table contratos (
+
+    id uuid primary key default gen_random_uuid(),
+
+
+    propietario_id uuid
+    references perfiles(id)
+    on delete cascade,
+
+
+    inquilino_id uuid
+    references perfiles(id)
+    on delete cascade,
+
+
+    inmueble_id uuid
+    references inmuebles(id)
+    on delete cascade,
+
+
+    fecha_inicio date,
+
+    fecha_fin date,
+
+
+    estado text default 'activo'
+    check (
+        estado in (
+            'activo',
+            'finalizado'
+        )
+    ),
+
+
+    documento_contrato text,
+
+
+    created_at timestamp default now()
+
+);
+
+
+
+-- =====================================================
+-- PAGOS
+-- =====================================================
+
+create table pagos (
+
+    id uuid primary key default gen_random_uuid(),
+
+
+    contrato_id uuid
+    references contratos(id)
+    on delete cascade,
+
+
+    mes integer,
+
+    año integer,
+
+
+    tipo_gasto text,
+
+
+    importe decimal(10,2),
+
+
+    estado text default 'pendiente'
+    check (
+        estado in (
+            'pendiente',
+            'pagado'
+        )
+    ),
+
+
+    archivo_pago text,
+
+
+    created_at timestamp default now()
+
+);
+
+
+
+-- =====================================================
+-- INCIDENCIAS
+-- =====================================================
+
+create table incidencias (
+
+    id uuid primary key default gen_random_uuid(),
+
+
+    contrato_id uuid
+    references contratos(id)
+    on delete cascade,
+
+
+    titulo text,
+
+
+    descripcion text,
+
+
+    categoria text,
+
+
+    imagen text,
+
+
+    imagen_extra text,
+
+
+    estado text default 'abierta'
+    check (
+        estado in (
+            'abierta',
+            'resuelta'
+        )
+    ),
+
+
+    solucion text,
+
+
+    fecha_creacion timestamp default now(),
+
+
+    fecha_resolucion timestamp
+
+);
+
+
+
+-- =====================================================
+-- STORAGE PARA ARCHIVOS
+-- =====================================================
+
+insert into storage.buckets
+(id,name,public)
+
+values
+
+('inmuebles','inmuebles',true),
+('contratos','contratos',true),
+('pagos','pagos',true),
+('incidencias','incidencias',true)
+
+on conflict do nothing;
+
+
+
+-- =====================================================
+-- SEGURIDAD RLS
+-- =====================================================
+
+alter table perfiles enable row level security;
+alter table inmuebles enable row level security;
+alter table contratos enable row level security;
+alter table pagos enable row level security;
+alter table incidencias enable row level security;
+
+
+
+-- =====================================================
+-- PERMISOS BASICOS
+-- =====================================================
+
+
+create policy "leer perfiles"
+on perfiles
+for select
+using (true);
+
+
+create policy "crear perfil propio"
+on perfiles
+for insert
+with check (
+auth.uid() = id
+);
+
+
+
+create policy "leer inmuebles"
+on inmuebles
+for select
+using (true);
+
+
+create policy "crear inmuebles"
+on inmuebles
+for insert
+with check (
+auth.uid() = propietario_id
+);
+
+
+
+create policy "leer contratos"
+on contratos
+for select
+using (true);
+
+
+create policy "crear contratos"
+on contratos
+for insert
+with check (true);
+
+
+
+create policy "leer pagos"
+on pagos
+for select
+using (true);
+
+
+create policy "crear pagos"
+on pagos
+for insert
+with check (true);
+
+
+
+create policy "leer incidencias"
+on incidencias
+for select
+using (true);
+
+
+create policy "crear incidencias"
+on incidencias
+for insert
+with check (true);

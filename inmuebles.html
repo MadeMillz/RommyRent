@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Propietario - Inmuebles</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-home"></i>
+                <span>RoomyRent</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="dashboard.html">
+                    <i class="fas fa-chart-pie"></i> Dashboard
+                </a>
+                <a href="inmuebles.html" class="active">
+                    <i class="fas fa-building"></i> Inmuebles
+                </a>
+                <a href="inquilinos.html">
+                    <i class="fas fa-users"></i> Inquilinos
+                </a>
+                <a href="pagos.html">
+                    <i class="fas fa-coins"></i> Pagos
+                </a>
+                <a href="incidencias.html">
+                    <i class="fas fa-exclamation-triangle"></i> Incidencias
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <button onclick="logout()" class="btn-logout">
+                    <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-header">
+                <button class="menu-toggle" onclick="toggleSidebar()">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="header-info">
+                    <h1>Inmuebles</h1>
+                    <span class="welcome-text">Gestiona tus propiedades</span>
+                </div>
+                <div class="header-actions">
+                    <button class="btn-primary-sm" onclick="abrirModalNuevoInmueble()">
+                        <i class="fas fa-plus"></i> Nuevo Inmueble
+                    </button>
+                </div>
+            </header>
+
+            <!-- Filtros -->
+            <div class="filter-bar">
+                <div class="filter-group">
+                    <select id="filterTipo">
+                        <option value="">Todos los tipos</option>
+                        <option value="Piso">Piso</option>
+                        <option value="Casa">Casa</option>
+                        <option value="Habitación">Habitación</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <input type="text" id="filterSearch" placeholder="Buscar por dirección...">
+                </div>
+                <button class="btn-filter" onclick="aplicarFiltros()">
+                    <i class="fas fa-search"></i> Filtrar
+                </button>
+            </div>
+
+            <!-- Lista de Inmuebles -->
+            <div class="inmuebles-grid" id="inmueblesList">
+                <!-- Cargado dinámicamente -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal Nuevo Inmueble -->
+    <div class="modal-overlay" id="modalInmueble">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>🏘️ Nuevo Inmueble</h3>
+                <button class="modal-close" onclick="cerrarModal('modalInmueble')">&times;</button>
+            </div>
+            <form id="formInmueble">
+                <div class="form-group">
+                    <label>Tipo de vivienda</label>
+                    <select id="inmTipo" required>
+                        <option value="Piso">Piso</option>
+                        <option value="Casa">Casa</option>
+                        <option value="Habitación">Habitación</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Dirección</label>
+                    <input type="text" id="inmDireccion" placeholder="C/ Ejemplo 123" required>
+                </div>
+                <div class="form-group">
+                    <label>Provincia</label>
+                    <input type="text" id="inmProvincia" placeholder="Madrid" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Nº habitaciones</label>
+                        <input type="number" id="inmHabitaciones" value="3" min="1" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Precio (€/mes)</label>
+                        <input type="number" id="inmPrecio" value="800" min="0" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>¿Tiene habitaciones o piso completo?</label>
+                    <select id="inmTipoOcupacion" required>
+                        <option value="completo">Piso completo</option>
+                        <option value="habitaciones">Por habitaciones</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Descripción</label>
+                    <textarea id="inmDescripcion" placeholder="Descripción del inmueble"></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-outline" onclick="cerrarModal('modalInmueble')">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Guardar Inmueble</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Asignar Inquilino -->
+    <div class="modal-overlay" id="modalAsignarInquilino">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>👤 Asignar Inquilino</h3>
+                <button class="modal-close" onclick="cerrarModal('modalAsignarInquilino')">&times;</button>
+            </div>
+            <form id="formAsignarInquilino">
+                <div class="form-group">
+                    <label>Inmueble</label>
+                    <select id="asignarInmueble" required></select>
+                </div>
+                <div class="form-group">
+                    <label>Nombre completo</label>
+                    <input type="text" id="asignarNombre" placeholder="Nombre Apellido" required>
+                </div>
+                <div class="form-group">
+                    <label>Teléfono</label>
+                    <input type="tel" id="asignarTelefono" placeholder="+34 600 000 000" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="asignarEmail" placeholder="inquilino@email.com" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Edad</label>
+                        <input type="number" id="asignarEdad" placeholder="30" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Sexo</label>
+                        <select id="asignarSexo" required>
+                            <option value="Femenino">Femenino</option>
+                            <option value="Masculino">Masculino</option>
+                            <option value="Otro">Otro</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-outline" onclick="cerrarModal('modalAsignarInquilino')">Cancelar</button>
+                    <button type="submit" class="btn btn-success">Asignar Inquilino</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="../js/supabase.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/propietario.js"></script>
+</body>
+</html>
